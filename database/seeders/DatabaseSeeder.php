@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         // Initial Plain Text Password for both accounts: password123
         $defaultPassword = 'password123';
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'abuadam@salon.local'],
             [
                 'name' => 'ابو آدم',
@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => 'abumalek@salon.local'],
             [
                 'name' => 'ابو مالك',

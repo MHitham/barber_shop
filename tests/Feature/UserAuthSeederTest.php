@@ -45,11 +45,28 @@ class UserAuthSeederTest extends TestCase
         $response->assertRedirect('/login');
     }
 
-    public function test_authenticated_user_can_access_dashboard(): void
+    public function test_database_seeder_does_not_overwrite_existing_user_passwords(): void
     {
-        $user = User::factory()->create();
+        // First seeding creates users
+        $this->seed(DatabaseSeeder::class);
 
-        $response = $this->actingAs($user)->get('/dashboard');
-        $response->assertStatus(200);
+        // User changes password
+        $user = User::where('email', 'abuadam@salon.local')->first();
+        $user->password = bcrypt('new_custom_password');
+        $user->save();
+
+        // Re-run seeder
+        $this->seed(DatabaseSeeder::class);
+
+        // Verify custom password is kept and not overwritten
+        $this->assertTrue(auth()->attempt([
+            'email' => 'abuadam@salon.local',
+            'password' => 'new_custom_password',
+        ]));
+
+        $this->assertFalse(auth()->attempt([
+            'email' => 'abuadam@salon.local',
+            'password' => 'password123',
+        ]));
     }
 }
