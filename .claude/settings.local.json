@@ -14,7 +14,9 @@
       "Bash(mv:*)",
       "Bash(echo:*)",
       "Bash(which:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(grep -rn 'validateWithBag\\\\|$request->validate\\(' app/Http/Controllers/)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/tailwindcss/package.json'\\).version\\)\")"
     ]
   }
 }
