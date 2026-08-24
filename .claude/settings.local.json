@@ -16,7 +16,11 @@
       "Bash(which:*)",
       "Bash(find:*)",
       "Bash(grep -rn 'validateWithBag\\\\|$request->validate\\(' app/Http/Controllers/)",
-      "Bash(node -e \"console.log\\(require\\('./node_modules/tailwindcss/package.json'\\).version\\)\")"
+      "Bash(node -e \"console.log\\(require\\('./node_modules/tailwindcss/package.json'\\).version\\)\")",
+      "Bash(php artisan *)",
+      "Bash(git check-ignore *)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/laravel-vite-plugin/package.json'\\).version\\)\")",
+      "Bash(npm run *)"
     ]
   }
 }
