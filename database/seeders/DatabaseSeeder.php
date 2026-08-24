@@ -15,11 +15,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Initial Plain Text Password for both accounts: password123
+        $defaultPassword = 'password123';
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'abuadam@salon.local'],
+            [
+                'name' => 'ابو آدم',
+                'password' => bcrypt($defaultPassword),
+                'email_verified_at' => now(),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'abumalek@salon.local'],
+            [
+                'name' => 'ابو مالك',
+                'password' => bcrypt($defaultPassword),
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
