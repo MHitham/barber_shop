@@ -11,6 +11,12 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Cairo', {
+                    weights: [400, 600, 700, 800],
+                }),
+                bunny('Tajawal', {
+                    weights: [400, 500, 700],
+                }),
             ],
         }),
     ],
