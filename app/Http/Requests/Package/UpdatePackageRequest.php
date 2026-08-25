@@ -47,7 +47,7 @@ class UpdatePackageRequest extends FormRequest
         return [
             'name' => $validated['name'],
             'price' => (int) round(((float) $validated['price']) * 100),
-            'is_active' => $this->boolean('is_active', false),
+            'is_active' => $this->boolean('is_active'),
         ];
     }
 

@@ -231,4 +231,36 @@ class PackagesTest extends TestCase
         $response->assertForbidden();
         $this->assertDatabaseHas('packages', ['id' => $package->id]);
     }
+
+    public function test_barber_can_create_inactive_package_when_is_active_is_omitted_or_zero(): void
+    {
+        $barber = User::factory()->create();
+
+        // 1. Omitted is_active key (simulates unchecked hidden+checkbox pattern)
+        $response = $this->actingAs($barber)->post('/packages', [
+            'name' => 'باقة غير نشطة 1',
+            'price' => '50.00',
+        ]);
+
+        $response->assertRedirect('/packages');
+        $this->assertDatabaseHas('packages', [
+            'user_id' => $barber->id,
+            'name' => 'باقة غير نشطة 1',
+            'is_active' => 0,
+        ]);
+
+        // 2. Explicit is_active = 0 (simulates the hidden input sending "0")
+        $response = $this->actingAs($barber)->post('/packages', [
+            'name' => 'باقة غير نشطة 2',
+            'price' => '80.00',
+            'is_active' => '0',
+        ]);
+
+        $response->assertRedirect('/packages');
+        $this->assertDatabaseHas('packages', [
+            'user_id' => $barber->id,
+            'name' => 'باقة غير نشطة 2',
+            'is_active' => 0,
+        ]);
+    }
 }

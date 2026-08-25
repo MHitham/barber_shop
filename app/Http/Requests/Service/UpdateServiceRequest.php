@@ -36,7 +36,7 @@ class UpdateServiceRequest extends FormRequest
     {
         $validated = $this->validated();
         $validated['price'] = (int) round(((float) $validated['price']) * 100);
-        $validated['is_active'] = $this->boolean('is_active', false);
+        $validated['is_active'] = $this->boolean('is_active');
         return $validated;
     }
 }

@@ -67,7 +67,8 @@
 
                         <!-- Is Active -->
                         <div class="flex items-center">
-                            <input id="is_active" name="is_active" type="checkbox" value="1" {{ old('is_active', '1') ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                            <input type="hidden" name="is_active" value="0">
+                            <input id="is_active" name="is_active" type="checkbox" value="1" {{ old('is_active', '1') == '1' ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
                             <label for="is_active" class="mr-2 block text-sm font-medium text-gray-700">
                                 {{ __('تفعيل الباقة (متاحة للاختيار في الصالة والفواتير)') }}
                             </label>

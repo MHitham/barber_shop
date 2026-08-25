@@ -187,4 +187,36 @@ class ServicesTest extends TestCase
         $response->assertForbidden();
         $this->assertDatabaseHas('services', ['id' => $service->id]);
     }
+
+    public function test_barber_can_create_inactive_service_when_is_active_is_omitted_or_zero(): void
+    {
+        $barber = User::factory()->create();
+
+        // 1. Omitted is_active key
+        $response = $this->actingAs($barber)->post('/services', [
+            'name' => 'خدمة غير نشطة 1',
+            'price' => '30.00',
+        ]);
+
+        $response->assertRedirect('/services');
+        $this->assertDatabaseHas('services', [
+            'user_id' => $barber->id,
+            'name' => 'خدمة غير نشطة 1',
+            'is_active' => 0,
+        ]);
+
+        // 2. Explicit is_active = 0
+        $response = $this->actingAs($barber)->post('/services', [
+            'name' => 'خدمة غير نشطة 2',
+            'price' => '40.00',
+            'is_active' => '0',
+        ]);
+
+        $response->assertRedirect('/services');
+        $this->assertDatabaseHas('services', [
+            'user_id' => $barber->id,
+            'name' => 'خدمة غير نشطة 2',
+            'is_active' => 0,
+        ]);
+    }
 }

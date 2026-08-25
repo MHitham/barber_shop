@@ -40,6 +40,7 @@
 
                         <!-- Is Active -->
                         <div class="flex items-center">
+                            <input type="hidden" name="is_active" value="0">
                             <input id="is_active" name="is_active" type="checkbox" value="1" {{ old('is_active', $service->is_active) ? 'checked' : '' }} class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
                             <label for="is_active" class="mr-2 block text-sm font-medium text-gray-700">
                                 {{ __('تفعيل الخدمة (متاحة للاختيار في الصالة والفواتير)') }}
